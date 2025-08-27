@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ECOMED Asset Generator</title>
+    <style>
+        body { 
+            font-family: Inter, sans-serif; 
+            margin: 40px; 
+            background: #f8fafc; 
+        }
+        .generator { 
+            max-width: 800px; 
+            margin: 0 auto; 
+            background: white; 
+            padding: 40px; 
+            border-radius: 12px; 
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+        canvas { 
+            border: 1px solid #e2e8f0; 
+            margin: 20px 0; 
+            border-radius: 8px;
+        }
+        .download-section {
+            margin: 30px 0;
+            padding: 20px;
+            background: #f1f5f9;
+            border-radius: 8px;
+        }
+        button {
+            background: linear-gradient(135deg, #1d4ed8 0%, #3b82f6 100%);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin: 5px;
+            font-weight: 500;
+        }
+        button:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(29, 78, 216, 0.3);
+        }
+        .preview {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            margin: 20px 0;
+        }
+        .instructions {
+            background: #dbeafe;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            border-left: 4px solid #3b82f6;
+        }
+    </style>
+</head>
+<body>
+    <div class="generator">
+        <h1>🏥 ECOMED Technologies Asset Generator</h1>
+        
+        <div class="instructions">
+            <h3>Asset Creation Instructions</h3>
+            <p>This tool generates high-quality favicons, touch icons, and OG images for the ECOMED medical technology landing page. Click the buttons below to generate and download each asset.</p>
+        </div>
+
+        <!-- Favicon Generator -->
+        <div class="download-section">
+            <h3>📱 Favicon (32x32)</h3>
+            <canvas id="favicon" width="32" height="32"></canvas>
+            <button onclick="generateFavicon()">Generate Favicon</button>
+            <button onclick="downloadCanvas('favicon', 'favicon.ico')">Download favicon.ico</button>
+        </div>
+
+        <!-- Apple Touch Icon Generator -->
+        <div class="download-section">
+            <h3>🍎 Apple Touch Icon (180x180)</h3>
+            <canvas id="touchIcon" width="180" height="180"></canvas>
+            <button onclick="generateTouchIcon()">Generate Touch Icon</button>
+            <button onclick="downloadCanvas('touchIcon', 'apple-touch-icon.png')">Download apple-touch-icon.png</button>
+        </div>
+
+        <!-- OG Image Generator -->
+        <div class="download-section">
+            <h3>🌐 Open Graph Image (1200x630)</h3>
+            <canvas id="ogImage" width="600" height="315" style="width: 600px; height: 315px;"></canvas>
+            <button onclick="generateOGImage()">Generate OG Image</button>
+            <button onclick="downloadCanvas('ogImage', 'og-image.jpg')">Download og-image.jpg</button>
+        </div>
+
+        <!-- Additional Medical Icons -->
+        <div class="download-section">
+            <h3>🏥 Medical Technology Icons</h3>
+            <div class="preview">
+                <canvas id="medicalIcon1" width="64" height="64"></canvas>
+                <canvas id="medicalIcon2" width="64" height="64"></canvas>
+                <canvas id="medicalIcon3" width="64" height="64"></canvas>
+            </div>
+            <button onclick="generateMedicalIcons()">Generate Medical Icons</button>
+            <button onclick="downloadAllMedicalIcons()">Download All Medical Icons</button>
+        </div>
+    </div>
+
+    <script>
+        // Medical color palette
+        const colors = {
+            primary: '#1d4ed8',
+            secondary: '#3b82f6',
+            accent: '#10b981',
+            medical: '#059669',
+            white: '#ffffff',
+            dark: '#0f172a'
+        };
+
+        function generateFavicon() {
+            const canvas = document.getElementById('favicon');
+            const ctx = canvas.getContext('2d');
+            
+            // Clear canvas
+            ctx.clearRect(0, 0, 32, 32);
+            
+            // Background gradient
+            const gradient = ctx.createLinearGradient(0, 0, 32, 32);
+            gradient.addColorStop(0, colors.primary);
+            gradient.addColorStop(1, colors.secondary);
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, 0, 32, 32);
+            
+            // Medical cross
+            ctx.fillStyle = colors.white;
+            // Vertical bar
+            ctx.fillRect(12, 6, 8, 20);
+            // Horizontal bar
+            ctx.fillRect(6, 12, 20, 8);
+            
+            // Add small pulse effect
+            ctx.strokeStyle = colors.accent;
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.arc(16, 16, 12, 0, Math.PI * 2);
+            ctx.stroke();
+        }
+
+        function generateTouchIcon() {
+            const canvas = document.getElementById('touchIcon');
+            const ctx = canvas.getContext('2d');
+            
+            // Clear canvas
+            ctx.clearRect(0, 0, 180, 180);
+            
+            // Background gradient
+            const gradient = ctx.createRadialGradient(90, 90, 0, 90, 90, 90);
+            gradient.addColorStop(0, colors.secondary);
+            gradient.addColorStop(1, colors.primary);
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, 0, 180, 180);
+            
+            // Rounded corners effect
+            ctx.globalCompositeOperation = 'destination-in';
+            ctx.beginPath();
+            ctx.roundRect(0, 0, 180, 180, 20);
+            ctx.fill();
+            ctx.globalCompositeOperation = 'source-over';
+            
+            // Medical cross
+            ctx.fillStyle = colors.white;
+            // Vertical bar
+            ctx.fillRect(70, 30, 40, 120);
+            // Horizontal bar
+            ctx.fillRect(30, 70, 120, 40);
+            
+            // ECO text
+            ctx.font = 'bold 24px Arial';
+            ctx.fillStyle = colors.white;
+            ctx.textAlign = 'center';
+            ctx.fillText('ECO', 90, 150);
+            
+            // Medical pulse animation indicator
+            ctx.strokeStyle = colors.accent;
+            ctx.lineWidth = 4;
+            ctx.beginPath();
+            ctx.arc(90, 90, 60, 0, Math.PI * 2);
+            ctx.stroke();
+        }
+
+        function generateOGImage() {
+            const canvas = document.getElementById('ogImage');
+            const ctx = canvas.getContext('2d');
+            
+            // Set actual canvas size for high quality
+            canvas.width = 1200;
+            canvas.height = 630;
+            
+            // Background gradient
+            const gradient = ctx.createLinearGradient(0, 0, 1200, 630);
+            gradient.addColorStop(0, colors.primary);
+            gradient.addColorStop(0.5, colors.secondary);
+            gradient.addColorStop(1, colors.medical);
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, 0, 1200, 630);
+            
+            // Overlay pattern
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.05)';
+            for (let i = 0; i < 1200; i += 60) {
+                for (let j = 0; j < 630; j += 60) {
+                    if ((i + j) % 120 === 0) {
+                        ctx.fillRect(i, j, 30, 30);
+                    }
+                }
+            }
+            
+            // Main title
+            ctx.font = 'bold 72px Inter, Arial';
+            ctx.fillStyle = colors.white;
+            ctx.textAlign = 'center';
+            ctx.fillText('ECOMED', 600, 200);
+            
+            // Subtitle
+            ctx.font = '48px Inter, Arial';
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
+            ctx.fillText('TECHNOLOGIES', 600, 270);
+            
+            // Tagline
+            ctx.font = '32px Inter, Arial';
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.8)';
+            ctx.fillText('Innovation in Medical Technology', 600, 350);
+            
+            // Bottom stats
+            ctx.font = 'bold 28px Inter, Arial';
+            ctx.fillStyle = colors.white;
+            ctx.textAlign = 'left';
+            ctx.fillText('13+ Years Experience', 100, 500);
+            ctx.fillText('40+ Healthcare Providers', 100, 540);
+            ctx.fillText('99% Claims Success Rate', 100, 580);
+            
+            // Medical cross icon
+            ctx.fillStyle = colors.accent;
+            // Vertical bar
+            ctx.fillRect(980, 400, 40, 180);
+            // Horizontal bar
+            ctx.fillRect(910, 460, 180, 40);
+            
+            // Scale back for display
+            canvas.style.width = '600px';
+            canvas.style.height = '315px';
+        }
+
+        function generateMedicalIcons() {
+            // Heartbeat icon
+            const canvas1 = document.getElementById('medicalIcon1');
+            const ctx1 = canvas1.getContext('2d');
+            ctx1.clearRect(0, 0, 64, 64);
+            
+            const gradient1 = ctx1.createLinearGradient(0, 0, 64, 64);
+            gradient1.addColorStop(0, colors.medical);
+            gradient1.addColorStop(1, colors.accent);
+            ctx1.fillStyle = gradient1;
+            ctx1.fillRect(0, 0, 64, 64);
+            
+            // Heartbeat line
+            ctx1.strokeStyle = colors.white;
+            ctx1.lineWidth = 3;
+            ctx1.beginPath();
+            ctx1.moveTo(8, 32);
+            ctx1.lineTo(16, 32);
+            ctx1.lineTo(20, 16);
+            ctx1.lineTo(28, 48);
+            ctx1.lineTo(36, 16);
+            ctx1.lineTo(44, 32);
+            ctx1.lineTo(56, 32);
+            ctx1.stroke();
+            
+            // Stethoscope icon
+            const canvas2 = document.getElementById('medicalIcon2');
+            const ctx2 = canvas2.getContext('2d');
+            ctx2.clearRect(0, 0, 64, 64);
+            
+            ctx2.fillStyle = colors.primary;
+            ctx2.fillRect(0, 0, 64, 64);
+            
+            ctx2.strokeStyle = colors.white;
+            ctx2.lineWidth = 4;
+            ctx2.beginPath();
+            ctx2.arc(20, 20, 8, 0, Math.PI * 2);
+            ctx2.arc(44, 20, 8, 0, Math.PI * 2);
+            ctx2.moveTo(20, 28);
+            ctx2.lineTo(20, 44);
+            ctx2.moveTo(44, 28);
+            ctx2.lineTo(44, 44);
+            ctx2.moveTo(20, 44);
+            ctx2.lineTo(44, 44);
+            ctx2.arc(32, 50, 6, 0, Math.PI * 2);
+            ctx2.stroke();
+            
+            // Shield with cross
+            const canvas3 = document.getElementById('medicalIcon3');
+            const ctx3 = canvas3.getContext('2d');
+            ctx3.clearRect(0, 0, 64, 64);
+            
+            ctx3.fillStyle = colors.secondary;
+            ctx3.fillRect(0, 0, 64, 64);
+            
+            // Shield shape
+            ctx3.fillStyle = colors.white;
+            ctx3.beginPath();
+            ctx3.moveTo(32, 8);
+            ctx3.lineTo(48, 16);
+            ctx3.lineTo(48, 36);
+            ctx3.lineTo(32, 56);
+            ctx3.lineTo(16, 36);
+            ctx3.lineTo(16, 16);
+            ctx3.closePath();
+            ctx3.fill();
+            
+            // Cross
+            ctx3.fillStyle = colors.medical;
+            ctx3.fillRect(28, 20, 8, 24);
+            ctx3.fillRect(20, 28, 24, 8);
+        }
+
+        function downloadCanvas(canvasId, filename) {
+            const canvas = document.getElementById(canvasId);
+            const link = document.createElement('a');
+            
+            if (filename.endsWith('.ico')) {
+                // Convert to ICO format (simplified)
+                link.download = filename;
+                link.href = canvas.toDataURL('image/png');
+            } else if (filename.endsWith('.jpg')) {
+                link.download = filename;
+                link.href = canvas.toDataURL('image/jpeg', 0.95);
+            } else {
+                link.download = filename;
+                link.href = canvas.toDataURL('image/png');
+            }
+            
+            link.click();
+        }
+
+        function downloadAllMedicalIcons() {
+            downloadCanvas('medicalIcon1', 'medical-heartbeat-icon.png');
+            downloadCanvas('medicalIcon2', 'medical-stethoscope-icon.png');
+            downloadCanvas('medicalIcon3', 'medical-shield-icon.png');
+        }
+
+        // CanvasRenderingContext2D.prototype.roundRect polyfill
+        if (!CanvasRenderingContext2D.prototype.roundRect) {
+            CanvasRenderingContext2D.prototype.roundRect = function(x, y, width, height, radius) {
+                this.beginPath();
+                this.moveTo(x + radius, y);
+                this.lineTo(x + width - radius, y);
+                this.quadraticCurveTo(x + width, y, x + width, y + radius);
+                this.lineTo(x + width, y + height - radius);
+                this.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
+                this.lineTo(x + radius, y + height);
+                this.quadraticCurveTo(x, y + height, x, y + height - radius);
+                this.lineTo(x, y + radius);
+                this.quadraticCurveTo(x, y, x + radius, y);
+                this.closePath();
+            };
+        }
+
+        // Auto-generate all assets on load
+        window.addEventListener('load', () => {
+            generateFavicon();
+            generateTouchIcon();
+            generateOGImage();
+            generateMedicalIcons();
+        });
+    </script>
+</body>
+</html>

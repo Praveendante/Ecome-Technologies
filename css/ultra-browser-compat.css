@@ -1,0 +1,676 @@
+/* ===========================
+   ULTRA CROSS-BROWSER COMPATIBILITY
+   Chrome, Safari, IE11+, Brave, Firefox, Edge
+   =========================== */
+
+/* ===========================
+   BROWSER DETECTION & PREFIXES
+   =========================== */
+
+/* Chrome/Chromium/Brave specific */
+@media screen and (-webkit-min-device-pixel-ratio: 0) and (min-resolution: 0.001dpcm) {
+  .form__input {
+    -webkit-appearance: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+/* Safari specific */
+@supports (-webkit-appearance: none) and (not (color: -apple-system-control-accent)) {
+  .form__input,
+  .form__select {
+    -webkit-appearance: none;
+    -webkit-touch-callout: none;
+  }
+  
+  .form__input {
+    width: -webkit-fill-available;
+  }
+}
+
+/* Firefox specific */
+@-moz-document url-prefix() {
+  .form__input {
+    -moz-appearance: textfield;
+  }
+  
+  .form__select {
+    -moz-appearance: none;
+  }
+  
+  /* Firefox placeholder fix */
+  .form__input::-moz-placeholder {
+    opacity: 0;
+  }
+  
+  /* Firefox button padding adjustment */
+  .btn--large {
+    padding: 1.45rem 2.9rem;
+  }
+}
+
+/* Edge Legacy specific */
+@supports (-ms-ime-align: auto) {
+  .form__input {
+    -ms-appearance: none;
+  }
+  
+  .form {
+    background: #ffffff;
+  }
+}
+
+/* IE11 specific fixes */
+@media screen and (-ms-high-contrast: active), 
+       screen and (-ms-high-contrast: none) {
+  
+  /* Remove complex gradients for IE11 */
+  .form {
+    background: #ffffff;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+  }
+  
+  .form__input {
+    background: #f8fafc;
+    border: 2px solid #e2e8f0;
+  }
+  
+  .form__input:focus {
+    background: #ffffff;
+    border-color: #1d4ed8;
+    box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.1);
+  }
+  
+  .btn--large {
+    background: #1d4ed8;
+    box-shadow: 0 4px 12px rgba(29, 78, 216, 0.3);
+  }
+  
+  .btn--large:hover {
+    background: #1e40af;
+    box-shadow: 0 6px 16px rgba(29, 78, 216, 0.4);
+  }
+  
+  .form__checkbox {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+  }
+  
+  .form__checkbox-input {
+    border: 2px solid #cbd5e1;
+    background: #ffffff;
+  }
+  
+  .form__checkbox-input:checked {
+    background: #1d4ed8;
+    border-color: #1d4ed8;
+  }
+  
+  /* IE11 flexbox fixes */
+  .form__checkbox {
+    display: -ms-flexbox;
+    -ms-flex-align: start;
+    -ms-flex-pack: start;
+  }
+  
+  .btn--full {
+    display: -ms-flexbox;
+    -ms-flex-pack: center;
+  }
+  
+  /* IE11 transform fallbacks */
+  .form__input:focus {
+    transform: none;
+    -ms-transform: none;
+  }
+  
+  .btn--large:hover {
+    transform: none;
+    -ms-transform: none;
+  }
+  
+  .form__label {
+    transition: all 0.2s ease;
+  }
+}
+
+/* ===========================
+   FORM INPUT CROSS-BROWSER RESET
+   =========================== */
+
+/* Universal input reset */
+.form__input,
+.form__textarea,
+.form__select {
+  /* Remove ALL browser styling */
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  -ms-appearance: none;
+  appearance: none;
+  
+  /* Consistent box model */
+  -webkit-box-sizing: border-box;
+  -moz-box-sizing: border-box;
+  box-sizing: border-box;
+  
+  /* Font inheritance */
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  
+  /* Remove default margins/padding */
+  margin: 0;
+  padding: 1.25rem 1.5rem;
+  
+  /* Consistent borders */
+  border: 2px solid #e2e8f0;
+  border-radius: 12px;
+  
+  /* Background reset */
+  background-color: rgba(248, 250, 252, 0.8);
+  background-image: none;
+  
+  /* Text color */
+  color: #0f172a;
+  
+  /* Remove focus outline */
+  outline: 0;
+  outline-offset: 0;
+  
+  /* Prevent iOS zoom */
+  font-size: 16px;
+  
+  /* Smooth transitions */
+  transition: all 0.3s ease;
+  
+  /* Touch optimizations */
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  -webkit-user-select: text;
+  -moz-user-select: text;
+  -ms-user-select: text;
+  user-select: text;
+}
+
+/* Placeholder consistency */
+.form__input::-webkit-input-placeholder { color: transparent; opacity: 0; }
+.form__input::-moz-placeholder { color: transparent; opacity: 0; }
+.form__input:-ms-input-placeholder { color: transparent; opacity: 0; }
+.form__input::placeholder { color: transparent; opacity: 0; }
+
+/* Focus states with vendor prefixes */
+.form__input:focus,
+.form__textarea:focus,
+.form__select:focus {
+  border-color: #1d4ed8;
+  background-color: rgba(255, 255, 255, 0.95);
+  box-shadow: 
+    0 0 0 4px rgba(29, 78, 216, 0.08),
+    0 4px 20px rgba(29, 78, 216, 0.12);
+  
+  /* Transform with prefixes */
+  -webkit-transform: translateY(-2px);
+  -moz-transform: translateY(-2px);
+  -ms-transform: translateY(-2px);
+  transform: translateY(-2px);
+}
+
+/* ===========================
+   SELECT DROPDOWN CROSS-BROWSER
+   =========================== */
+
+.form__select {
+  cursor: pointer;
+  padding-right: 3rem;
+  
+  /* Custom arrow for all browsers */
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23475569' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6,9 12,15 18,9'%3e%3c/polyline%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  background-size: 20px;
+}
+
+.form__select:focus {
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231d4ed8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6,9 12,15 18,9'%3e%3c/polyline%3e%3c/svg%3e");
+}
+
+/* IE11 select arrow fix */
+.form__select::-ms-expand {
+  display: none;
+}
+
+/* Remove Firefox dotted outline */
+.form__select:-moz-focusring {
+  color: transparent;
+  text-shadow: 0 0 0 #0f172a;
+}
+
+/* ===========================
+   CHECKBOX CROSS-BROWSER STYLING
+   =========================== */
+
+.form__checkbox-input {
+  /* Complete reset for all browsers */
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  -ms-appearance: none;
+  appearance: none;
+  
+  /* Consistent sizing */
+  width: 22px;
+  height: 22px;
+  min-width: 22px;
+  min-height: 22px;
+  
+  /* Positioning */
+  margin: 0;
+  padding: 0;
+  flex-shrink: 0;
+  
+  /* Styling */
+  border: 2px solid #cbd5e1;
+  border-radius: 6px;
+  background: #ffffff;
+  
+  /* Cursor */
+  cursor: pointer;
+  
+  /* Position for checkmark */
+  position: relative;
+  
+  /* Transitions */
+  transition: all 0.3s ease;
+  
+  /* Touch optimization */
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+.form__checkbox-input:checked {
+  background: linear-gradient(135deg, #1d4ed8 0%, #3b82f6 100%);
+  background: #1d4ed8; /* IE11 fallback */
+  border-color: #1d4ed8;
+}
+
+.form__checkbox-input:checked::after {
+  content: '✓';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  
+  /* Transform with prefixes */
+  -webkit-transform: translate(-50%, -50%);
+  -moz-transform: translate(-50%, -50%);
+  -ms-transform: translate(-50%, -50%);
+  transform: translate(-50%, -50%);
+  
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.form__checkbox-input:focus {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px rgba(29, 78, 216, 0.1);
+}
+
+/* ===========================
+   BUTTON CROSS-BROWSER STYLING
+   =========================== */
+
+.btn--large {
+  /* Reset button styles */
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  -ms-appearance: none;
+  appearance: none;
+  
+  /* Remove default borders */
+  border: none;
+  outline: none;
+  
+  /* Consistent typography */
+  font-family: inherit;
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1;
+  text-align: center;
+  text-decoration: none;
+  
+  /* Sizing */
+  padding: 1.5rem 3rem;
+  min-height: 64px;
+  width: 100%;
+  
+  /* Background */
+  background: linear-gradient(135deg, #1d4ed8 0%, #3b82f6 100%);
+  background: #1d4ed8; /* IE11 fallback */
+  color: #ffffff;
+  
+  /* Border radius */
+  border-radius: 12px;
+  
+  /* Cursor */
+  cursor: pointer;
+  
+  /* Flexbox for centering */
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  -webkit-box-pack: center;
+  -ms-flex-pack: center;
+  justify-content: center;
+  
+  /* Box shadow */
+  box-shadow: 0 8px 25px rgba(29, 78, 216, 0.2);
+  
+  /* Transitions */
+  transition: all 0.3s ease;
+  
+  /* Touch optimization */
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  
+  /* Prevent text selection */
+  -webkit-touch-callout: none;
+  
+  /* Position for pseudo-elements */
+  position: relative;
+  overflow: hidden;
+}
+
+.btn--large:hover {
+  background: linear-gradient(135deg, #1e40af 0%, #2563eb 100%);
+  background: #1e40af; /* IE11 fallback */
+  
+  /* Transform with prefixes */
+  -webkit-transform: translateY(-3px);
+  -moz-transform: translateY(-3px);
+  -ms-transform: translateY(-3px);
+  transform: translateY(-3px);
+  
+  box-shadow: 0 12px 35px rgba(29, 78, 216, 0.3);
+}
+
+.btn--large:active {
+  -webkit-transform: translateY(-1px);
+  -moz-transform: translateY(-1px);
+  -ms-transform: translateY(-1px);
+  transform: translateY(-1px);
+  
+  box-shadow: 0 6px 20px rgba(29, 78, 216, 0.25);
+}
+
+.btn--large:focus {
+  outline: 3px solid rgba(29, 78, 216, 0.3);
+  outline-offset: 3px;
+}
+
+/* ===========================
+   ANIMATION CROSS-BROWSER SUPPORT
+   =========================== */
+
+/* Keyframes with vendor prefixes */
+@-webkit-keyframes spin {
+  0% { -webkit-transform: rotate(0deg); }
+  100% { -webkit-transform: rotate(360deg); }
+}
+
+@-moz-keyframes spin {
+  0% { -moz-transform: rotate(0deg); }
+  100% { -moz-transform: rotate(360deg); }
+}
+
+@-ms-keyframes spin {
+  0% { -ms-transform: rotate(0deg); }
+  100% { -ms-transform: rotate(360deg); }
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.btn__loader svg {
+  -webkit-animation: spin 1s linear infinite;
+  -moz-animation: spin 1s linear infinite;
+  -ms-animation: spin 1s linear infinite;
+  animation: spin 1s linear infinite;
+}
+
+/* ===========================
+   TYPOGRAPHY CROSS-BROWSER FIXES
+   =========================== */
+
+/* Font smoothing */
+.form,
+.form__input,
+.form__label,
+.btn--large {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* Text selection */
+.form__input,
+.form__textarea {
+  -webkit-user-select: text;
+  -moz-user-select: text;
+  -ms-user-select: text;
+  user-select: text;
+}
+
+.form__label,
+.btn--large {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+/* ===========================
+   MOBILE BROWSER OPTIMIZATIONS
+   =========================== */
+
+/* iOS Safari specific */
+@supports (-webkit-overflow-scrolling: touch) {
+  .form__input {
+    font-size: 16px !important; /* Prevent zoom */
+    -webkit-appearance: none;
+    border-radius: 12px;
+  }
+  
+  .btn--large {
+    -webkit-appearance: none;
+    border-radius: 12px;
+  }
+  
+  .form__checkbox-input {
+    -webkit-appearance: none;
+  }
+}
+
+/* Android Chrome specific */
+@media screen and (-webkit-min-device-pixel-ratio: 0) {
+  .form__input {
+    -webkit-tap-highlight-color: transparent;
+  }
+  
+  .btn--large {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+/* ===========================
+   ACCESSIBILITY CROSS-BROWSER
+   =========================== */
+
+/* High contrast mode */
+@media (prefers-contrast: high) {
+  .form__input,
+  .btn--large,
+  .form__checkbox-input {
+    border-width: 3px;
+    border-style: solid;
+  }
+  
+  .form {
+    border: 3px solid #1d4ed8;
+  }
+  
+  .form__label {
+    font-weight: 700;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .form__input,
+  .form__label,
+  .btn--large,
+  .form__checkbox-input {
+    transition: none;
+    -webkit-transition: none;
+    -moz-transition: none;
+    -ms-transition: none;
+  }
+  
+  .btn__loader svg {
+    -webkit-animation: none;
+    -moz-animation: none;
+    -ms-animation: none;
+    animation: none;
+  }
+  
+  .btn--large:hover {
+    -webkit-transform: none;
+    -moz-transform: none;
+    -ms-transform: none;
+    transform: none;
+  }
+}
+
+/* ===========================
+   BROWSER-SPECIFIC EDGE CASES
+   =========================== */
+
+/* Fix Chrome autofill styling */
+.form__input:-webkit-autofill,
+.form__input:-webkit-autofill:hover,
+.form__input:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 30px rgba(248, 250, 252, 0.9) inset !important;
+  -webkit-text-fill-color: #0f172a !important;
+  background-color: transparent !important;
+  background-clip: content-box !important;
+}
+
+/* Fix Safari button styling */
+@media not all and (min-resolution: 0.001dpcm) {
+  @supports (-webkit-appearance: none) {
+    .btn--large {
+      -webkit-appearance: none;
+      border-radius: 12px;
+    }
+  }
+}
+
+/* Fix Firefox input number arrows */
+.form__input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+.form__input[type="number"]::-webkit-outer-spin-button,
+.form__input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Fix IE11 clear button */
+.form__input::-ms-clear {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+/* Fix Edge password reveal button */
+.form__input::-ms-reveal {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+/* ===========================
+   RESPONSIVE OPTIMIZATIONS
+   =========================== */
+
+@media (max-width: 768px) {
+  .form__input,
+  .form__textarea,
+  .form__select {
+    font-size: 16px !important; /* Prevent zoom on all mobile browsers */
+    padding: 1rem 1.25rem;
+    border-radius: 10px;
+  }
+  
+  .form__checkbox-input {
+    width: 20px;
+    height: 20px;
+    min-width: 20px;
+    min-height: 20px;
+  }
+  
+  .btn--large {
+    padding: 1.25rem 2rem;
+    font-size: 1rem;
+    min-height: 56px;
+    border-radius: 10px;
+  }
+}
+
+/* ===========================
+   PRINT COMPATIBILITY
+   =========================== */
+
+@media print {
+  .form {
+    background: #ffffff !important;
+    box-shadow: none !important;
+    border: 2px solid #000000 !important;
+  }
+  
+  .form__input {
+    background: #ffffff !important;
+    border: 1px solid #000000 !important;
+    color: #000000 !important;
+  }
+  
+  .btn--large {
+    background: #ffffff !important;
+    color: #000000 !important;
+    border: 2px solid #000000 !important;
+  }
+  
+  .form__checkbox-input:checked {
+    background: #ffffff !important;
+    border: 2px solid #000000 !important;
+  }
+  
+  .form__checkbox-input:checked::after {
+    color: #000000 !important;
+  }
+}

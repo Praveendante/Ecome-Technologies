@@ -1,0 +1,296 @@
+/* ===========================
+   HERO SECTION ENHANCEMENTS
+   Perfect Alignment & Gap Filling
+   =========================== */
+
+/* ===========================
+   IMPROVED HERO POSITIONING
+   =========================== */
+.hero {
+  /* Ensure full viewport coverage */
+  width: 100vw;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  
+  /* Enhanced background with medical pattern */
+  background: 
+    /* Medical pattern overlay */
+    url('../images/medical-bg-pattern.svg'),
+    /* Medical cross pattern */
+    radial-gradient(circle at 20% 80%, rgba(255, 255, 255, 0.03) 2px, transparent 2px),
+    radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 0.03) 2px, transparent 2px),
+    radial-gradient(circle at 40% 40%, rgba(16, 185, 129, 0.05) 1px, transparent 1px),
+    radial-gradient(circle at 60% 60%, rgba(59, 130, 246, 0.05) 1px, transparent 1px),
+    /* Main gradient */
+    linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+  background-size: 200px 200px, 60px 60px, 60px 60px, 40px 40px, 40px 40px, 100% 100%;
+  background-attachment: fixed;
+}
+
+/* Enhanced background layers */
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    /* Subtle grid pattern */
+    linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+    linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+    /* Soft light overlay */
+    radial-gradient(ellipse at 30% 30%, rgba(255, 255, 255, 0.08) 0%, transparent 60%),
+    radial-gradient(ellipse at 70% 70%, rgba(16, 185, 129, 0.06) 0%, transparent 60%);
+  background-size: 50px 50px, 50px 50px, 800px 800px, 800px 800px;
+  opacity: 0.6;
+  z-index: 1;
+  animation: backgroundFlow 20s ease-in-out infinite;
+}
+
+/* Smooth background animation */
+@keyframes backgroundFlow {
+  0%, 100% {
+    opacity: 0.6;
+    transform: translateX(0) translateY(0);
+  }
+  50% {
+    opacity: 0.8;
+    transform: translateX(10px) translateY(-10px);
+  }
+}
+
+/* Bottom gradient for seamless transition */
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 150px;
+  background: linear-gradient(180deg, 
+    transparent 0%, 
+    rgba(255, 255, 255, 0.03) 40%,
+    rgba(255, 255, 255, 0.08) 100%);
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* ===========================
+   PERFECT CONTAINER ALIGNMENT
+   =========================== */
+.hero__container {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: calc(100vh - 80px);
+  
+  /* Perfect centering */
+  padding-top: 5rem;
+  padding-bottom: 3rem;
+  gap: 4rem;
+}
+
+/* ===========================
+   ENHANCED IMAGE POSITIONING
+   =========================== */
+/* Hero image positioning moved to main.css for better control */
+
+/* Hero image hover effects handled in main.css */
+
+/* ===========================
+   CONTENT POSITIONING
+   =========================== */
+.hero__content {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: 4rem;
+}
+
+.hero__text {
+  flex: 1;
+  max-width: 600px;
+}
+
+/* ===========================
+   SCROLL INDICATOR POSITIONING
+   =========================== */
+.hero__scroll {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 4;
+  
+  /* Enhanced styling */
+  padding: 1rem;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  transition: all 0.3s ease;
+}
+
+.hero__scroll:hover {
+  background: rgba(255, 255, 255, 0.15);
+  transform: translateX(-50%) translateY(-5px);
+}
+
+/* ===========================
+   RESPONSIVE ENHANCEMENTS
+   =========================== */
+@media (max-width: 1024px) {
+  .hero__container {
+    flex-direction: column;
+    text-align: center;
+    padding-top: 4rem;
+    gap: 3rem;
+  }
+  
+  .hero__image {
+    flex: none;
+    order: -1;
+    margin-top: -1rem;
+  }
+  
+  .hero__img {
+    max-width: 400px;
+    transform: translateY(-1rem);
+  }
+  
+  .hero__content {
+    flex-direction: column;
+    gap: 2rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero {
+    min-height: calc(100vh - 60px);
+  }
+  
+  .hero__container {
+    padding-top: 3rem;
+    padding-left: 1rem;
+    padding-right: 1rem;
+    gap: 2rem;
+  }
+  
+  .hero__image {
+    margin-top: 0;
+  }
+  
+  .hero__img {
+    max-width: 300px;
+    transform: translateY(-0.5rem);
+  }
+  
+  .hero__img:hover {
+    transform: translateY(-1rem) scale(1.02);
+  }
+}
+
+@media (max-width: 480px) {
+  .hero__container {
+    padding-top: 2rem;
+    gap: 1.5rem;
+  }
+  
+  .hero__img {
+    max-width: 250px;
+    transform: translateY(0);
+  }
+  
+  .hero__img:hover {
+    transform: translateY(-0.5rem) scale(1.01);
+  }
+}
+
+/* ===========================
+   NAVIGATION ANCHOR OFFSET
+   =========================== */
+.hero {
+  /* Ensure proper anchor positioning when clicking nav home */
+  scroll-margin-top: 80px;
+}
+
+/* ===========================
+   ACCESSIBILITY & MOTION
+   =========================== */
+@media (prefers-reduced-motion: reduce) {
+  .hero::before {
+    animation: none;
+  }
+  
+  .hero__img {
+    transition: none;
+  }
+  
+  .hero__img:hover {
+    transform: translateY(-2rem);
+  }
+  
+  .hero__scroll {
+    transition: none;
+  }
+  
+  .hero__scroll:hover {
+    transform: translateX(-50%);
+  }
+}
+
+/* ===========================
+   HIGH CONTRAST MODE
+   =========================== */
+@media (prefers-contrast: high) {
+  .hero {
+    background: #1d4ed8;
+  }
+  
+  .hero::before,
+  .hero::after {
+    display: none;
+  }
+  
+  .hero__img {
+    filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.5));
+  }
+}
+
+/* ===========================
+   PRINT OPTIMIZATION
+   =========================== */
+@media print {
+  .hero {
+    background: #ffffff !important;
+    color: #000000 !important;
+    min-height: auto !important;
+    page-break-inside: avoid;
+  }
+  
+  .hero::before,
+  .hero::after {
+    display: none !important;
+  }
+  
+  .hero__container {
+    padding: 2rem 0 !important;
+  }
+  
+  .hero__scroll {
+    display: none !important;
+  }
+}

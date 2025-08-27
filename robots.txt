@@ -1,0 +1,49 @@
+# ECOMED Technologies - Robots.txt
+# Medical technology company - production configuration
+
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /private/
+Disallow: /temp/
+Disallow: /backup/
+Disallow: /.git/
+Disallow: /node_modules/
+Disallow: /vendor/
+Disallow: *.log
+Disallow: *.bak
+Disallow: *.tmp
+
+# Medical compliance - prevent indexing of sensitive areas
+Disallow: /patient-data/
+Disallow: /hipaa/
+Disallow: /secure/
+
+# Allow medical technology content
+Allow: /css/
+Allow: /js/
+Allow: /images/
+Allow: /fonts/
+
+# Crawl delay for medical compliance
+Crawl-delay: 1
+
+# Sitemap location
+Sitemap: https://ecomedtechnologies.com/sitemap.xml
+
+# Medical search engines
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+# Block malicious bots
+User-agent: BadBot
+Disallow: /
+
+User-agent: SemrushBot
+Disallow: /
+
+User-agent: AhrefsBot
+Disallow: /

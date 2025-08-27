@@ -1,0 +1,722 @@
+/* ===========================
+   PREMIUM MEDICAL FORM DESIGN
+   Ultra-Compatible & Professional
+   =========================== */
+
+/* ===========================
+   FORM CONTAINER - MEDICAL PREMIUM
+   =========================== */
+.form {
+  position: relative;
+  background: #ffffff;
+  background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
+  padding: 3.5rem 3rem 3rem;
+  border-radius: 16px;
+  box-shadow: 
+    0 10px 40px rgba(0, 0, 0, 0.08),
+    0 0 0 1px rgba(29, 78, 216, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  border: 2px solid transparent;
+  background-clip: padding-box;
+  overflow: visible;
+  transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+.form::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  background: linear-gradient(135deg, #1d4ed8 0%, #10b981 50%, #0369a1 100%);
+  border-radius: 18px;
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.form:hover::before,
+.form:focus-within::before {
+  opacity: 0.1;
+}
+
+.form::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: linear-gradient(90deg, #1d4ed8 0%, #10b981 50%, #0369a1 100%);
+  border-radius: 16px 16px 0 0;
+  opacity: 0.8;
+}
+
+/* Form header styling */
+.form-header {
+  text-align: center;
+  margin-bottom: 2.5rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid rgba(29, 78, 216, 0.1);
+}
+
+.form-title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 0.5rem;
+  background: linear-gradient(135deg, #1d4ed8, #10b981);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  /* Fallback for IE/Edge */
+  color: #1d4ed8;
+}
+
+.form-subtitle {
+  font-size: 1rem;
+  color: #64748b;
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+/* ===========================
+   FORM GROUPS - ENHANCED SPACING
+   =========================== */
+.form__fieldset {
+  border: none;
+  margin: 0 0 2rem 0;
+  padding: 0;
+}
+
+.form__fieldset:last-of-type {
+  margin-bottom: 2.5rem;
+}
+
+.form__legend {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: #0f172a;
+  margin-bottom: 1.5rem;
+  padding: 0;
+  border: none;
+}
+
+.form__group {
+  position: relative;
+  margin-bottom: 2rem;
+  z-index: 1;
+}
+
+.form__group:last-child {
+  margin-bottom: 0;
+}
+
+/* ===========================
+   INPUT FIELDS - PREMIUM DESIGN
+   =========================== */
+.form__input {
+  width: 100%;
+  padding: 1.25rem 1.5rem;
+  font-size: 1rem;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  font-weight: 500;
+  background: rgba(248, 250, 252, 0.8);
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.9) 0%, rgba(248, 250, 252, 0.9) 100%);
+  border: 2px solid #e2e8f0;
+  border-radius: 12px;
+  outline: none;
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  color: #0f172a;
+  line-height: 1.5;
+  
+  /* Cross-browser compatibility */
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  -webkit-box-sizing: border-box;
+  -moz-box-sizing: border-box;
+  box-sizing: border-box;
+  
+  /* iOS specific */
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  -webkit-user-select: text;
+  -moz-user-select: text;
+  -ms-user-select: text;
+  user-select: text;
+}
+
+.form__input::placeholder {
+  color: transparent;
+  opacity: 0;
+}
+
+.form__input:focus {
+  background: rgba(255, 255, 255, 0.95);
+  border-color: #1d4ed8;
+  box-shadow: 
+    0 0 0 4px rgba(29, 78, 216, 0.08),
+    0 4px 20px rgba(29, 78, 216, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  -webkit-transform: translateY(-2px);
+  -ms-transform: translateY(-2px);
+  transform: translateY(-2px);
+}
+
+.form__input:hover:not(:focus) {
+  border-color: #cbd5e1;
+  background: rgba(255, 255, 255, 0.95);
+}
+
+/* ===========================
+   FLOATING LABELS - ENHANCED
+   =========================== */
+.form__label {
+  position: absolute;
+  top: 1.25rem;
+  left: 1.5rem;
+  color: #64748b;
+  font-size: 1rem;
+  font-weight: 500;
+  pointer-events: none;
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  background: transparent;
+  z-index: 2;
+  line-height: 1;
+  
+  /* Cross-browser transform */
+  -webkit-transform: translateY(0) scale(1);
+  -ms-transform: translateY(0) scale(1);
+  transform: translateY(0) scale(1);
+  -webkit-transform-origin: left center;
+  -ms-transform-origin: left center;
+  transform-origin: left center;
+}
+
+.form__input:focus + .form__label,
+.form__input:not(:placeholder-shown) + .form__label,
+.form__input:valid + .form__label,
+.form__input[value]:not([value=""]) + .form__label {
+  top: -0.75rem;
+  color: #1d4ed8;
+  font-size: 0.875rem;
+  font-weight: 600;
+  background: linear-gradient(90deg, #ffffff 0%, #ffffff 100%);
+  padding: 0.25rem 0.75rem;
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(29, 78, 216, 0.1);
+  
+  -webkit-transform: translateY(0) scale(1);
+  -ms-transform: translateY(0) scale(1);
+  transform: translateY(0) scale(1);
+}
+
+/* ===========================
+   TEXTAREA SPECIFIC STYLING
+   =========================== */
+.form__textarea {
+  min-height: 140px;
+  resize: vertical;
+  padding-top: 1.25rem;
+  padding-bottom: 1.25rem;
+  line-height: 1.6;
+  font-family: inherit;
+}
+
+.form__textarea + .form__label {
+  top: 1.25rem;
+}
+
+.form__textarea:focus + .form__label,
+.form__textarea:not(:placeholder-shown) + .form__label,
+.form__textarea:valid + .form__label {
+  top: -0.75rem;
+}
+
+/* ===========================
+   SELECT DROPDOWN - PREMIUM
+   =========================== */
+.form__select {
+  cursor: pointer;
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23475569' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6,9 12,15 18,9'%3e%3c/polyline%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  background-size: 20px;
+  padding-right: 3rem;
+}
+
+.form__select:focus {
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231d4ed8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6,9 12,15 18,9'%3e%3c/polyline%3e%3c/svg%3e");
+}
+
+.form__select option {
+  padding: 0.75rem;
+  background: #ffffff;
+  color: #0f172a;
+  font-weight: 500;
+}
+
+/* ===========================
+   CHECKBOX - MEDICAL PREMIUM
+   =========================== */
+.form__checkbox {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: start;
+  -ms-flex-align: start;
+  align-items: flex-start;
+  gap: 1.25rem;
+  padding: 1.5rem;
+  background: linear-gradient(145deg, rgba(29, 78, 216, 0.02) 0%, rgba(16, 185, 129, 0.02) 100%);
+  border: 2px solid rgba(29, 78, 216, 0.08);
+  border-radius: 12px;
+  margin-top: 1rem;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.form__checkbox:hover {
+  background: linear-gradient(145deg, rgba(29, 78, 216, 0.04) 0%, rgba(16, 185, 129, 0.04) 100%);
+  border-color: rgba(29, 78, 216, 0.15);
+}
+
+.form__checkbox-input {
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  -ms-flex-negative: 0;
+  flex-shrink: 0;
+  margin-top: 2px;
+  border: 2px solid #cbd5e1;
+  border-radius: 6px;
+  background: #ffffff;
+  cursor: pointer;
+  position: relative;
+  transition: all 0.3s ease;
+  
+  /* Cross-browser reset */
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+}
+
+.form__checkbox-input:checked {
+  background: linear-gradient(135deg, #1d4ed8 0%, #3b82f6 100%);
+  border-color: #1d4ed8;
+  -webkit-transform: scale(1.05);
+  -ms-transform: scale(1.05);
+  transform: scale(1.05);
+}
+
+.form__checkbox-input:checked::after {
+  content: '✓';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  -webkit-transform: translate(-50%, -50%);
+  -ms-transform: translate(-50%, -50%);
+  transform: translate(-50%, -50%);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.form__checkbox-input:focus {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px rgba(29, 78, 216, 0.1);
+}
+
+.form__checkbox-label {
+  font-size: 0.9rem;
+  color: #374151;
+  line-height: 1.6;
+  cursor: pointer;
+  font-weight: 500;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+/* ===========================
+   HINTS AND ERRORS
+   =========================== */
+.form__hint {
+  font-size: 0.8rem;
+  color: #64748b;
+  margin-top: 0.5rem;
+  line-height: 1.4;
+  font-weight: 400;
+  padding-left: 0.25rem;
+}
+
+.form__error {
+  display: block;
+  color: #dc2626;
+  font-size: 0.875rem;
+  font-weight: 600;
+  margin-top: 0.75rem;
+  padding: 0.75rem 1rem;
+  background: linear-gradient(145deg, rgba(220, 38, 38, 0.05) 0%, rgba(239, 68, 68, 0.05) 100%);
+  border: 1px solid rgba(220, 38, 38, 0.2);
+  border-radius: 8px;
+  border-left: 4px solid #dc2626;
+  line-height: 1.4;
+  
+  /* Initially hidden */
+  opacity: 0;
+  max-height: 0;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.form__error:not(:empty) {
+  opacity: 1;
+  max-height: 100px;
+}
+
+/* ===========================
+   ERROR STATES
+   =========================== */
+.form__input.error,
+.form__input:invalid:not(:focus):not(:placeholder-shown) {
+  border-color: #dc2626;
+  background: linear-gradient(145deg, rgba(239, 68, 68, 0.02) 0%, rgba(255, 255, 255, 0.95) 100%);
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1);
+}
+
+.form__input.error:focus,
+.form__input:invalid:focus {
+  border-color: #dc2626;
+  box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.1);
+}
+
+.form__input.error + .form__label,
+.form__input:invalid:not(:focus):not(:placeholder-shown) + .form__label {
+  color: #dc2626;
+}
+
+/* ===========================
+   SUCCESS STATES
+   =========================== */
+.form__input.success,
+.form__input:valid:not(:placeholder-shown):not(:focus) {
+  border-color: #10b981;
+  background: linear-gradient(145deg, rgba(16, 185, 129, 0.02) 0%, rgba(255, 255, 255, 0.95) 100%);
+}
+
+.form__input.success + .form__label,
+.form__input:valid:not(:placeholder-shown):not(:focus) + .form__label {
+  color: #059669;
+}
+
+/* ===========================
+   SUBMIT BUTTON - MEDICAL PREMIUM
+   =========================== */
+.btn--full {
+  width: 100%;
+  -webkit-box-pack: center;
+  -ms-flex-pack: center;
+  justify-content: center;
+  margin-top: 1.5rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn--large {
+  padding: 1.5rem 3rem;
+  font-size: 1.125rem;
+  font-weight: 700;
+  min-height: 64px;
+  border-radius: 12px;
+  box-shadow: 
+    0 8px 25px rgba(29, 78, 216, 0.2),
+    0 0 0 1px rgba(29, 78, 216, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  background: linear-gradient(135deg, #1d4ed8 0%, #3b82f6 100%);
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  position: relative;
+}
+
+.btn--large::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.6s;
+}
+
+.btn--large:hover {
+  -webkit-transform: translateY(-3px);
+  -ms-transform: translateY(-3px);
+  transform: translateY(-3px);
+  box-shadow: 
+    0 12px 35px rgba(29, 78, 216, 0.3),
+    0 0 0 1px rgba(29, 78, 216, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  background: linear-gradient(135deg, #1e40af 0%, #2563eb 100%);
+}
+
+.btn--large:hover::before {
+  left: 100%;
+}
+
+.btn--large:active {
+  -webkit-transform: translateY(-1px);
+  -ms-transform: translateY(-1px);
+  transform: translateY(-1px);
+  box-shadow: 
+    0 6px 20px rgba(29, 78, 216, 0.25),
+    0 0 0 1px rgba(29, 78, 216, 0.2);
+}
+
+.btn--large:focus {
+  outline: 3px solid rgba(29, 78, 216, 0.3);
+  outline-offset: 3px;
+}
+
+/* Button loading state */
+.btn.loading {
+  pointer-events: none;
+  opacity: 0.8;
+}
+
+.btn.loading .btn__text {
+  opacity: 0;
+}
+
+.btn.loading .btn__loader {
+  display: -webkit-box !important;
+  display: -ms-flexbox !important;
+  display: flex !important;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  -webkit-box-pack: center;
+  -ms-flex-pack: center;
+  justify-content: center;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  -webkit-transform: translate(-50%, -50%);
+  -ms-transform: translate(-50%, -50%);
+  transform: translate(-50%, -50%);
+}
+
+.btn__loader svg {
+  -webkit-animation: spin 1s linear infinite;
+  animation: spin 1s linear infinite;
+}
+
+@-webkit-keyframes spin {
+  from { -webkit-transform: rotate(0deg); }
+  to { -webkit-transform: rotate(360deg); }
+}
+
+@keyframes spin {
+  from { 
+    -webkit-transform: rotate(0deg);
+    -ms-transform: rotate(0deg);
+    transform: rotate(0deg);
+  }
+  to { 
+    -webkit-transform: rotate(360deg);
+    -ms-transform: rotate(360deg);
+    transform: rotate(360deg);
+  }
+}
+
+/* ===========================
+   FORM MESSAGES
+   =========================== */
+.form__message {
+  padding: 1.5rem;
+  border-radius: 12px;
+  margin-top: 1.5rem;
+  font-weight: 600;
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+.form__message--success {
+  background: linear-gradient(145deg, rgba(16, 185, 129, 0.1) 0%, rgba(34, 197, 94, 0.1) 100%);
+  color: #065f46;
+  border: 2px solid rgba(16, 185, 129, 0.2);
+}
+
+.form__message--error {
+  background: linear-gradient(145deg, rgba(220, 38, 38, 0.1) 0%, rgba(239, 68, 68, 0.1) 100%);
+  color: #991b1b;
+  border: 2px solid rgba(220, 38, 38, 0.2);
+}
+
+/* ===========================
+   MEDICAL FORM SPECIFIC STYLES
+   =========================== */
+.medical-tech-highlight {
+  position: relative;
+}
+
+/* Removed emoji - unprofessional for medical business */
+
+/* Security badge */
+.form-security {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  -webkit-box-pack: center;
+  -ms-flex-pack: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 1rem;
+  padding: 0.75rem 1rem;
+  background: rgba(16, 185, 129, 0.05);
+  border: 1px solid rgba(16, 185, 129, 0.2);
+  border-radius: 8px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #065f46;
+}
+
+/* Removed emoji from security badge - using text-based approach */
+
+/* ===========================
+   CROSS-BROWSER FIXES
+   =========================== */
+
+/* IE11 specific fixes */
+@media screen and (-ms-high-contrast: active), 
+       screen and (-ms-high-contrast: none) {
+  .form {
+    background: #ffffff;
+  }
+  
+  .form__input {
+    background: #f8fafc;
+  }
+  
+  .form__input:focus {
+    background: #ffffff;
+  }
+  
+  .btn--large {
+    background: #1d4ed8;
+  }
+  
+  .form__checkbox {
+    background: #f8fafc;
+  }
+}
+
+/* Safari specific fixes */
+@supports (-webkit-appearance: none) {
+  .form__input {
+    -webkit-appearance: none;
+  }
+  
+  .form__select {
+    -webkit-appearance: none;
+  }
+}
+
+/* Firefox specific fixes */
+@-moz-document url-prefix() {
+  .form__input {
+    -moz-appearance: textfield;
+  }
+  
+  .form__select {
+    -moz-appearance: none;
+  }
+}
+
+/* Mobile optimizations */
+@media (max-width: 768px) {
+  .form {
+    padding: 2.5rem 1.5rem 2rem;
+    border-radius: 12px;
+    margin: 0 -0.5rem;
+  }
+  
+  .form__input {
+    padding: 1rem 1.25rem;
+    font-size: 16px; /* Prevent zoom on iOS */
+    border-radius: 10px;
+  }
+  
+  .form__textarea {
+    min-height: 120px;
+  }
+  
+  .form__checkbox {
+    padding: 1.25rem;
+    gap: 1rem;
+  }
+  
+  .btn--large {
+    padding: 1.25rem 2rem;
+    font-size: 1rem;
+    min-height: 56px;
+    border-radius: 10px;
+  }
+  
+  .form-title {
+    font-size: 1.5rem;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .form__input,
+  .btn--large,
+  .form__checkbox {
+    border-width: 3px;
+  }
+  
+  .form {
+    border: 3px solid #1d4ed8;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .form__input,
+  .form__label,
+  .btn--large,
+  .form__error {
+    transition: none;
+  }
+  
+  .btn__loader svg {
+    -webkit-animation: none;
+    animation: none;
+  }
+}
+
+/* Print styles */
+@media print {
+  .form {
+    background: #ffffff;
+    box-shadow: none;
+    border: 2px solid #000000;
+  }
+  
+  .btn--large {
+    background: #ffffff;
+    color: #000000;
+    border: 2px solid #000000;
+  }
+}

@@ -1,0 +1,464 @@
+/* ===========================
+   SOCIAL PROOF BANNER
+   Industry-Leading Testimonial Design
+   =========================== */
+
+/* ===========================
+   SOCIAL PROOF CONTAINER
+   =========================== */
+.social-proof-banner {
+  position: relative;
+  background: linear-gradient(135deg, 
+    rgba(15, 23, 42, 0.97) 0%, 
+    rgba(29, 78, 216, 0.95) 100%);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  color: #ffffff;
+  padding: 4rem 0;
+  overflow: hidden;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.social-proof-banner::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    radial-gradient(circle at 25% 50%, rgba(16, 185, 129, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 75% 50%, rgba(59, 130, 246, 0.1) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.social-proof-banner::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, 
+    transparent 0%, 
+    #10b981 25%, 
+    #1d4ed8 50%, 
+    #3b82f6 75%, 
+    transparent 100%);
+  opacity: 0.8;
+}
+
+/* ===========================
+   SOCIAL PROOF CONTENT
+   =========================== */
+.social-proof__content {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 4rem;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+}
+
+/* ===========================
+   TESTIMONIAL SNIPPET
+   =========================== */
+.testimonial-snippet {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.testimonial__quote {
+  position: relative;
+  padding: 2rem 0;
+}
+
+.quote-icon {
+  position: absolute;
+  top: -0.5rem;
+  left: -1rem;
+  width: 40px;
+  height: 40px;
+  color: rgba(16, 185, 129, 0.3);
+  z-index: 1;
+}
+
+.testimonial__text {
+  font-size: 1.25rem;
+  line-height: 1.7;
+  font-weight: 500;
+  margin: 0;
+  padding-left: 2rem;
+  position: relative;
+  font-style: italic;
+  color: rgba(255, 255, 255, 0.95);
+}
+
+.testimonial__text strong {
+  color: #10b981;
+  font-weight: 700;
+  background: linear-gradient(135deg, #10b981, #34d399);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  
+  /* Fallback for non-supporting browsers */
+  color: #10b981;
+}
+
+/* ===========================
+   TESTIMONIAL AUTHOR
+   =========================== */
+.testimonial__author {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 2rem;
+  padding-left: 2rem;
+  border-left: 3px solid rgba(16, 185, 129, 0.3);
+  margin-left: 1rem;
+}
+
+.author__info {
+  flex: 1;
+}
+
+.author__name {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0 0 0.5rem 0;
+  line-height: 1.3;
+}
+
+.author__title {
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.7);
+  margin: 0;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+/* ===========================
+   TESTIMONIAL RATING
+   =========================== */
+.testimonial__rating {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.5rem;
+}
+
+.stars {
+  display: flex;
+  gap: 2px;
+  align-items: center;
+}
+
+.stars svg {
+  width: 18px;
+  height: 18px;
+  filter: drop-shadow(0 2px 4px rgba(251, 191, 36, 0.3));
+}
+
+.rating-text {
+  font-size: 0.875rem;
+  color: rgba(255, 255, 255, 0.8);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* ===========================
+   PROVIDER STATS
+   =========================== */
+.provider-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  padding: 2rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  position: relative;
+  overflow: hidden;
+}
+
+.provider-stats::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, 
+    #10b981 0%, 
+    #1d4ed8 50%, 
+    #3b82f6 100%);
+  border-radius: 20px 20px 0 0;
+}
+
+.stat-item {
+  text-align: center;
+  position: relative;
+}
+
+.stat-number {
+  display: block;
+  font-size: 2.5rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, #10b981, #34d399);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1;
+  margin-bottom: 0.5rem;
+  
+  /* Fallback for non-supporting browsers */
+  color: #10b981;
+}
+
+.stat-label {
+  font-size: 0.875rem;
+  color: rgba(255, 255, 255, 0.8);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  line-height: 1.4;
+}
+
+/* ===========================
+   HOVER EFFECTS
+   =========================== */
+.testimonial-snippet {
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.social-proof-banner:hover .testimonial-snippet {
+  transform: translateY(-4px);
+}
+
+.provider-stats {
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.social-proof-banner:hover .provider-stats {
+  transform: translateY(-4px);
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Stat number animation on hover */
+.stat-item:hover .stat-number {
+  transform: scale(1.1);
+  transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* ===========================
+   RESPONSIVE DESIGN
+   =========================== */
+@media (max-width: 1024px) {
+  .social-proof__content {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+    text-align: center;
+  }
+  
+  .testimonial__author {
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    gap: 1rem;
+    text-align: center;
+    border-left: none;
+    padding-left: 0;
+    margin-left: 0;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+  }
+  
+  .testimonial__rating {
+    align-items: center;
+  }
+  
+  .provider-stats {
+    flex-direction: row;
+    justify-content: space-around;
+    padding: 1.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .social-proof-banner {
+    padding: 3rem 0;
+  }
+  
+  .social-proof__content {
+    gap: 2.5rem;
+  }
+  
+  .testimonial__text {
+    font-size: 1.125rem;
+    padding-left: 1.5rem;
+  }
+  
+  .quote-icon {
+    width: 32px;
+    height: 32px;
+    left: -0.5rem;
+  }
+  
+  .provider-stats {
+    flex-direction: column;
+    gap: 1.5rem;
+    padding: 1.5rem;
+  }
+  
+  .stat-number {
+    font-size: 2rem;
+  }
+  
+  .stat-label {
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .social-proof-banner {
+    padding: 2.5rem 0;
+  }
+  
+  .testimonial__text {
+    font-size: 1rem;
+    padding-left: 1rem;
+    line-height: 1.6;
+  }
+  
+  .quote-icon {
+    width: 28px;
+    height: 28px;
+  }
+  
+  .author__name {
+    font-size: 1rem;
+  }
+  
+  .author__title {
+    font-size: 0.85rem;
+  }
+  
+  .stat-number {
+    font-size: 1.75rem;
+  }
+  
+  .stars svg {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+/* ===========================
+   ACCESSIBILITY ENHANCEMENTS
+   =========================== */
+@media (prefers-reduced-motion: reduce) {
+  .testimonial-snippet,
+  .provider-stats,
+  .stat-item:hover .stat-number {
+    transition: none;
+    transform: none !important;
+  }
+}
+
+@media (prefers-contrast: high) {
+  .social-proof-banner {
+    background: #0f172a;
+    border-top: 2px solid #ffffff;
+    border-bottom: 2px solid #ffffff;
+  }
+  
+  .provider-stats {
+    border: 2px solid #ffffff;
+  }
+  
+  .testimonial__text {
+    color: #ffffff;
+  }
+  
+  .testimonial__text strong {
+    color: #10b981;
+  }
+}
+
+/* ===========================
+   PRINT STYLES
+   =========================== */
+@media print {
+  .social-proof-banner {
+    background: #ffffff;
+    color: #000000;
+    border: 2px solid #000000;
+  }
+  
+  .testimonial__text {
+    color: #000000;
+  }
+  
+  .testimonial__text strong {
+    color: #000000;
+    font-weight: 900;
+  }
+  
+  .author__name {
+    color: #000000;
+  }
+  
+  .author__title {
+    color: #333333;
+  }
+  
+  .stat-number {
+    color: #000000;
+  }
+  
+  .stat-label {
+    color: #333333;
+  }
+}
+
+/* ===========================
+   CROSS-BROWSER COMPATIBILITY
+   =========================== */
+
+/* IE11 specific fixes */
+@media screen and (-ms-high-contrast: active), 
+       screen and (-ms-high-contrast: none) {
+  .social-proof-banner {
+    background: #1d4ed8;
+  }
+  
+  .provider-stats {
+    background: rgba(255, 255, 255, 0.1);
+  }
+  
+  .stat-number {
+    color: #10b981;
+  }
+  
+  .testimonial__text strong {
+    color: #10b981;
+  }
+}
+
+/* Safari specific optimizations */
+@supports (-webkit-appearance: none) {
+  .social-proof-banner {
+    -webkit-backdrop-filter: blur(20px);
+  }
+  
+  .provider-stats {
+    -webkit-backdrop-filter: blur(10px);
+  }
+}

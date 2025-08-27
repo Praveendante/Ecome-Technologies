@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="200" height="200" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Subtle Medical Grid Pattern -->
+  <defs>
+    <pattern id="medicalGrid" x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse">
+      <!-- Medical Cross -->
+      <g opacity="0.03">
+        <rect x="18" y="15" width="4" height="10" fill="#ffffff"/>
+        <rect x="15" y="18" width="10" height="4" fill="#ffffff"/>
+      </g>
+      <!-- Corner dots -->
+      <circle cx="5" cy="5" r="1" fill="#ffffff" opacity="0.02"/>
+      <circle cx="35" cy="5" r="1" fill="#ffffff" opacity="0.02"/>
+      <circle cx="5" cy="35" r="1" fill="#ffffff" opacity="0.02"/>
+      <circle cx="35" cy="35" r="1" fill="#ffffff" opacity="0.02"/>
+    </pattern>
+    
+    <pattern id="dataFlow" x="0" y="0" width="60" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="10" cy="10" r="1" fill="#10b981" opacity="0.05"/>
+      <circle cx="30" cy="10" r="1.5" fill="#1d4ed8" opacity="0.04"/>
+      <circle cx="50" cy="10" r="1" fill="#3b82f6" opacity="0.03"/>
+    </pattern>
+  </defs>
+  
+  <!-- Apply patterns -->
+  <rect width="200" height="200" fill="url(#medicalGrid)"/>
+  <rect width="200" height="200" fill="url(#dataFlow)"/>
+  
+  <!-- Subtle gradient overlay -->
+  <rect width="200" height="200" fill="url(#overlayGradient)" opacity="0.1"/>
+  
+  <defs>
+    <linearGradient id="overlayGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#ffffff;stop-opacity:0.05" />
+      <stop offset="50%" style="stop-color:#1d4ed8;stop-opacity:0.02" />
+      <stop offset="100%" style="stop-color:#10b981;stop-opacity:0.03" />
+    </linearGradient>
+  </defs>
+</svg>

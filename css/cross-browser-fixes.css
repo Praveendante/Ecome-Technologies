@@ -1,0 +1,685 @@
+/* ===========================
+   CRITICAL CROSS-BROWSER FIXES
+   ECOMED Technologies Landing Page
+   =========================== */
+
+/* ===========================
+   CSS VARIABLES FALLBACKS (IE11)
+   =========================== */
+
+/* Replace CSS variables with static values for IE11 */
+:root {
+  /* CSS Variables for modern browsers */
+  --primary-color: #0369a1;
+  --primary-dark: #0c4a6e;
+  --primary-light: #0ea5e9;
+  --secondary-color: #059669;
+  --accent-color: #10b981;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --background-white: #ffffff;
+  --background-light: #f8fafc;
+  --border-color: #e2e8f0;
+  --spacing-sm: 1rem;
+  --spacing-md: 1.5rem;
+  --spacing-lg: 2rem;
+  --spacing-xl: 3rem;
+  --transition-normal: 0.3s ease;
+}
+
+/* IE11 Static Fallbacks */
+.hero {
+  background: linear-gradient(135deg, #0369a1 0%, #059669 100%);
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+}
+
+.btn--primary {
+  background: linear-gradient(135deg, #1d4ed8 0%, #3b82f6 100%);
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-light) 100%);
+  color: #ffffff;
+  border-color: #1d4ed8;
+  border-color: var(--primary-color);
+}
+
+.section__description {
+  color: #475569;
+  color: var(--text-secondary);
+}
+
+.text-primary {
+  color: #0f172a;
+  color: var(--text-primary);
+}
+
+/* ===========================
+   BACKDROP-FILTER FALLBACKS
+   =========================== */
+
+.header {
+  background-color: rgba(255, 255, 255, 0.95);
+  /* Fallback for browsers without backdrop-filter */
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+/* IE11 header fallback */
+@media screen and (-ms-high-contrast: active), 
+       screen and (-ms-high-contrast: none) {
+  .header {
+    background-color: rgba(255, 255, 255, 0.98);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  }
+}
+
+.form {
+  background: #ffffff;
+  background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+  /* Fallback backdrop */
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+/* ===========================
+   CSS GRID ENHANCED FALLBACKS
+   =========================== */
+
+/* Enhanced Flexbox fallbacks for all grid containers */
+.about__content {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+  -ms-flex-direction: column;
+  flex-direction: column;
+  gap: 3rem;
+}
+
+.about__info {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -ms-flex-wrap: wrap;
+  flex-wrap: wrap;
+  gap: 3rem;
+  -webkit-box-align: start;
+  -ms-flex-align: start;
+  align-items: flex-start;
+}
+
+.about__info > * {
+  -webkit-box-flex: 1;
+  -ms-flex: 1 1 300px;
+  flex: 1 1 300px;
+  min-width: 300px;
+}
+
+.detail-grid {
+  display: block;
+  margin-top: 1.5rem;
+}
+
+.detail-item {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -ms-flex-wrap: wrap;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.detail-item strong {
+  -webkit-box-flex: 1;
+  -ms-flex: 1 1 120px;
+  flex: 1 1 120px;
+  min-width: 120px;
+}
+
+.detail-item span {
+  -webkit-box-flex: 1;
+  -ms-flex: 1 1 200px;
+  flex: 1 1 200px;
+}
+
+.about__features {
+  display: block;
+}
+
+.about__features > * {
+  margin-bottom: 2rem;
+}
+
+.about__features > *:last-child {
+  margin-bottom: 0;
+}
+
+/* Modern browsers - Grid enhancement */
+@supports (display: grid) {
+  .about__content {
+    display: grid;
+    gap: 3rem;
+  }
+  
+  .about__info {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 3rem;
+    align-items: start;
+  }
+  
+  .about__info > * {
+    min-width: auto;
+    flex: none;
+  }
+  
+  .detail-grid {
+    display: grid;
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+  }
+  
+  .detail-item {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 1rem;
+  }
+  
+  .detail-item strong,
+  .detail-item span {
+    flex: none;
+    min-width: auto;
+  }
+  
+  .about__features {
+    display: grid;
+    gap: 2rem;
+  }
+  
+  .about__features > * {
+    margin-bottom: 0;
+  }
+}
+
+/* ===========================
+   TRANSFORM VENDOR PREFIXES
+   =========================== */
+
+.feature-card:hover {
+  -webkit-transform: translateY(-8px);
+  -ms-transform: translateY(-8px);
+  transform: translateY(-8px);
+}
+
+.feature-card:hover .feature-icon {
+  -webkit-transform: scale(1.1) rotate(5deg);
+  -ms-transform: scale(1.1) rotate(5deg);
+  transform: scale(1.1) rotate(5deg);
+}
+
+.form__input:focus {
+  -webkit-transform: translateY(-2px);
+  -ms-transform: translateY(-2px);
+  transform: translateY(-2px);
+}
+
+.form__input:not(:placeholder-shown) + .form__label,
+.form__input:focus + .form__label {
+  -webkit-transform: translateY(-55px) scale(0.85);
+  -ms-transform: translateY(-55px) scale(0.85);
+  transform: translateY(-55px) scale(0.85);
+}
+
+.hero__scroll {
+  -webkit-transform: translateX(-50%);
+  -ms-transform: translateX(-50%);
+  transform: translateX(-50%);
+}
+
+/* ===========================
+   ANIMATION VENDOR PREFIXES
+   =========================== */
+
+@-webkit-keyframes medical-pulse {
+  0%, 100% { 
+    opacity: 1;
+    -webkit-transform: scale(1);
+  }
+  50% { 
+    opacity: 0.8;
+    -webkit-transform: scale(1.05);
+  }
+}
+
+@keyframes medical-pulse {
+  0%, 100% { 
+    opacity: 1;
+    -webkit-transform: scale(1);
+    -ms-transform: scale(1);
+    transform: scale(1);
+  }
+  50% { 
+    opacity: 0.8;
+    -webkit-transform: scale(1.05);
+    -ms-transform: scale(1.05);
+    transform: scale(1.05);
+  }
+}
+
+@-webkit-keyframes fadeInUp {
+  from {
+    opacity: 0;
+    -webkit-transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    -webkit-transform: translateY(0);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    -webkit-transform: translateY(30px);
+    -ms-transform: translateY(30px);
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    -webkit-transform: translateY(0);
+    -ms-transform: translateY(0);
+    transform: translateY(0);
+  }
+}
+
+@-webkit-keyframes bounce {
+  0%, 20%, 50%, 80%, 100% {
+    -webkit-transform: translateX(-50%) translateY(0);
+  }
+  40% {
+    -webkit-transform: translateX(-50%) translateY(-10px);
+  }
+  60% {
+    -webkit-transform: translateX(-50%) translateY(-5px);
+  }
+}
+
+@keyframes bounce {
+  0%, 20%, 50%, 80%, 100% {
+    -webkit-transform: translateX(-50%) translateY(0);
+    -ms-transform: translateX(-50%) translateY(0);
+    transform: translateX(-50%) translateY(0);
+  }
+  40% {
+    -webkit-transform: translateX(-50%) translateY(-10px);
+    -ms-transform: translateX(-50%) translateY(-10px);
+    transform: translateX(-50%) translateY(-10px);
+  }
+  60% {
+    -webkit-transform: translateX(-50%) translateY(-5px);
+    -ms-transform: translateX(-50%) translateY(-5px);
+    transform: translateX(-50%) translateY(-5px);
+  }
+}
+
+.medical-tech-highlight {
+  -webkit-animation: medical-pulse 2s ease-in-out infinite;
+  animation: medical-pulse 2s ease-in-out infinite;
+}
+
+.animate-fadeInUp {
+  -webkit-animation: fadeInUp 0.6s ease-out forwards;
+  animation: fadeInUp 0.6s ease-out forwards;
+}
+
+.hero__scroll {
+  -webkit-animation: bounce 2s infinite;
+  animation: bounce 2s infinite;
+}
+
+/* ===========================
+   FORM ELEMENT CROSS-BROWSER
+   =========================== */
+
+.form__input,
+.form__textarea,
+.form__select {
+  /* IE11 appearance reset */
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  
+  /* Cross-browser box model */
+  -webkit-box-sizing: border-box;
+  -moz-box-sizing: border-box;
+  box-sizing: border-box;
+  
+  /* Consistent font inheritance */
+  font-family: inherit;
+  font-size: 16px; /* Prevent zoom on iOS */
+  
+  /* IE11 border reset */
+  border: 2px solid #e2e8f0;
+  outline: 0;
+}
+
+.form__input:focus,
+.form__textarea:focus,
+.form__select:focus {
+  border-color: #1d4ed8;
+  /* IE11 compatible focus styles */
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+}
+
+.form__checkbox-input {
+  /* Cross-browser checkbox styling */
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border: 2px solid #d1d5db;
+  border-radius: 0.25rem;
+  background-color: #ffffff;
+  cursor: pointer;
+  position: relative;
+}
+
+.form__checkbox-input:checked {
+  background-color: #1d4ed8;
+  border-color: #1d4ed8;
+}
+
+.form__checkbox-input:checked::after {
+  content: '✓';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  -webkit-transform: translate(-50%, -50%);
+  -ms-transform: translate(-50%, -50%);
+  transform: translate(-50%, -50%);
+  color: white;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+/* ===========================
+   FLEXBOX VENDOR PREFIXES
+   =========================== */
+
+.flex {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+}
+
+.flex-center {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  -webkit-box-pack: center;
+  -ms-flex-pack: center;
+  justify-content: center;
+}
+
+.flex-between {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  -webkit-box-pack: justify;
+  -ms-flex-pack: justify;
+  justify-content: space-between;
+}
+
+.flex-column {
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+  -ms-flex-direction: column;
+  flex-direction: column;
+}
+
+/* ===========================
+   FILTER VENDOR PREFIXES
+   =========================== */
+
+.hero__img {
+  -webkit-filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.1));
+  filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.1));
+}
+
+/* ===========================
+   USER-SELECT VENDOR PREFIXES
+   =========================== */
+
+.btn {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+/* ===========================
+   IE11 SPECIFIC FIXES
+   =========================== */
+
+/* IE11 detection and fixes */
+@media screen and (-ms-high-contrast: active), 
+       screen and (-ms-high-contrast: none) {
+  
+  /* Remove complex gradients for IE11 */
+  .form {
+    background: #ffffff;
+  }
+  
+  .hero {
+    background: #0369a1;
+  }
+  
+  .btn--primary {
+    background: #1d4ed8;
+  }
+  
+  /* Simplify animations for IE11 */
+  .feature-card:hover {
+    -ms-transform: none;
+    transform: none;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  }
+  
+  /* Fix flexbox issues in IE11 */
+  .hero__content > * {
+    -ms-flex: 1 1 400px;
+    flex: 1 1 400px;
+    min-width: 400px;
+  }
+  
+  .contact__content > * {
+    -ms-flex: 1 1 400px;
+    flex: 1 1 400px;
+  }
+  
+  /* IE11 grid fallbacks to flexbox */
+  .certification-grid {
+    display: -ms-flexbox;
+    display: flex;
+    -ms-flex-wrap: wrap;
+    flex-wrap: wrap;
+  }
+  
+  .certification-grid .cert-item {
+    -ms-flex: 1 1 280px;
+    flex: 1 1 280px;
+    margin: 0.75rem;
+  }
+}
+
+/* ===========================
+   SAFARI SPECIFIC FIXES
+   =========================== */
+
+/* Safari -webkit-fill-available fix */
+@supports (-webkit-appearance: none) {
+  .form__input,
+  .form__textarea {
+    width: -webkit-fill-available;
+    width: -moz-available;
+    width: stretch;
+  }
+}
+
+/* ===========================
+   FIREFOX SPECIFIC FIXES
+   =========================== */
+
+/* Firefox placeholder opacity fix */
+::-moz-placeholder {
+  opacity: 0.7;
+}
+
+/* Firefox button padding fix */
+@-moz-document url-prefix() {
+  .btn {
+    padding: 1rem 1.9rem;
+  }
+  
+  .btn--large {
+    padding: 1.5rem 2.9rem;
+  }
+}
+
+/* ===========================
+   MOBILE BROWSER FIXES
+   =========================== */
+
+/* iOS Safari fixes */
+@supports (-webkit-touch-callout: none) {
+  .form__input {
+    font-size: 16px !important; /* Prevent zoom */
+    -webkit-appearance: none;
+    border-radius: 0.75rem;
+  }
+  
+  .btn {
+    -webkit-appearance: none;
+    border-radius: 0.5rem;
+  }
+}
+
+/* Android Chrome fixes */
+.form__input {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn {
+  -webkit-tap-highlight-color: transparent;
+  outline: none;
+}
+
+/* ===========================
+   HIGH DPI DISPLAY SUPPORT
+   =========================== */
+
+@media (-webkit-min-device-pixel-ratio: 2),
+       (min-resolution: 192dpi) {
+  .hero__img,
+  .nav__logo,
+  .footer__logo {
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: crisp-edges;
+  }
+}
+
+/* ===========================
+   PRINT COMPATIBILITY
+   =========================== */
+
+@media print {
+  .hero {
+    background: #f8fafc !important;
+    color: #000000 !important;
+  }
+  
+  .btn--primary {
+    background: #ffffff !important;
+    color: #000000 !important;
+    border: 1px solid #000000 !important;
+  }
+  
+  .form {
+    background: #ffffff !important;
+    box-shadow: none !important;
+  }
+}
+
+/* ===========================
+   ACCESSIBILITY ENHANCEMENTS
+   =========================== */
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .form__input,
+  .btn,
+  .feature-card {
+    border-width: 2px;
+    border-style: solid;
+  }
+  
+  .hero {
+    background: #000000;
+    color: #ffffff;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .medical-tech-highlight,
+  .animate-fadeInUp,
+  .hero__scroll {
+    -webkit-animation: none;
+    animation: none;
+  }
+  
+  .feature-card:hover,
+  .form__input:focus {
+    -webkit-transform: none;
+    -ms-transform: none;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* ===========================
+   LEGACY BROWSER SUPPORT
+   =========================== */
+
+/* Internet Explorer 10 and below - Basic styling */
+.ie10-and-below .hero {
+  background: #0369a1;
+}
+
+.ie10-and-below .btn--primary {
+  background: #1d4ed8;
+}
+
+.ie10-and-below .form {
+  background: #ffffff;
+  padding: 2rem;
+}
+
+.ie10-and-below .grid {
+  display: block;
+}
+
+.ie10-and-below .grid > * {
+  margin-bottom: 2rem;
+  display: block;
+  width: 100%;
+}

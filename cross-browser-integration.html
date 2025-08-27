@@ -1,0 +1,93 @@
+<!-- Add these lines to the <head> section of index.html for complete cross-browser support -->
+
+<!-- IE11 Compatibility Meta -->
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+<!-- Font Loading Strategy (replace existing font loading) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<!-- Critical CSS for font loading -->
+<style>
+  .fonts-loading * { 
+    visibility: hidden; 
+  }
+  .fonts-loading .hero, 
+  .fonts-loading .header {
+    visibility: visible;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+  }
+</style>
+
+<!-- CSS Files with Cross-Browser Support -->
+<link rel="preload" href="css/font-display.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="css/font-display.css"></noscript>
+
+<link rel="preload" href="css/ie11-fallbacks.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="css/ie11-fallbacks.css"></noscript>
+
+<link rel="preload" href="css/main.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="css/main.css"></noscript>
+
+<link rel="preload" href="css/components.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="css/components.css"></noscript>
+
+<link rel="preload" href="css/responsive.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="css/responsive.css"></noscript>
+
+<!-- IE11 Conditional Comments for Additional Support -->
+<!--[if IE]>
+<link rel="stylesheet" href="css/ie11-fallbacks.css">
+<script src="js/ie11-polyfills.js"></script>
+<![endif]-->
+
+<!-- JavaScript with Cross-Browser Support (add before closing </body> tag) -->
+<script>
+  // Feature detection and loading strategy
+  (function() {
+    // Detect IE11
+    var isIE11 = !!window.MSInputMethodContext && !!document.documentMode;
+    
+    if (isIE11) {
+      // Load IE11 polyfills first
+      var script = document.createElement('script');
+      script.src = 'js/ie11-polyfills.js';
+      script.onload = function() {
+        loadMainScripts();
+      };
+      document.head.appendChild(script);
+    } else {
+      loadMainScripts();
+    }
+    
+    function loadMainScripts() {
+      // Load font optimization first
+      var fontScript = document.createElement('script');
+      fontScript.src = 'js/font-loader.js';
+      document.head.appendChild(fontScript);
+      
+      // Then load main functionality
+      var scripts = [
+        'js/main.js',
+        'js/form.js',
+        'js/animations.js'
+      ];
+      
+      scripts.forEach(function(src, index) {
+        var script = document.createElement('script');
+        script.src = src;
+        script.async = false; // Maintain execution order
+        document.head.appendChild(script);
+      });
+    }
+  })();
+</script>
+
+<!-- Fallback for users with JavaScript disabled -->
+<noscript>
+  <style>
+    .fonts-loading * { visibility: visible !important; }
+    .hero { background: #1d4ed8 !important; }
+    .gradient-text { color: #059669 !important; background: none !important; }
+  </style>
+</noscript>
